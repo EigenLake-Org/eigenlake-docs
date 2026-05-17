@@ -940,7 +940,10 @@
 <div class="highlight"><pre><span></span><code><span class="n">clusters</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span>
     <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-1&quot;</span><span class="p">}},</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
-    <span class="n">num_clusters</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;kmeans&quot;</span><span class="p">,</span>
+    <span class="n">auto_tune</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_clusters</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">max_clusters</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">clusters</span><span class="p">[</span><span class="s2">&quot;records_clustered&quot;</span><span class="p">])</span>
 </code></pre></div>

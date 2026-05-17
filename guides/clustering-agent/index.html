@@ -873,7 +873,9 @@
     <span class="nb">filter</span><span class="o">=</span><span class="n">recent_failure_filter</span><span class="p">,</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
     <span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;kmeans&quot;</span><span class="p">,</span>
-    <span class="n">num_clusters</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">auto_tune</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_clusters</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">max_clusters</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
     <span class="n">distance_metric</span><span class="o">=</span><span class="s2">&quot;cosine&quot;</span><span class="p">,</span>
     <span class="n">representatives_per_cluster</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
 <span class="p">)</span>
@@ -886,12 +888,23 @@
 <p>Typical response fields:</p>
 <ul>
 <li><code>backend</code>: currently <code>lambda</code> in production deployments</li>
-<li><code>algorithm</code>: currently <code>kmeans</code></li>
+<li><code>algorithm</code>: <code>kmeans</code> or <code>dbscan</code></li>
 <li><code>distance_metric</code>: <code>cosine</code> or <code>euclidean</code></li>
+<li><code>parameters</code>: selected clustering parameters such as <code>num_clusters</code>, DBSCAN <code>eps</code>, or <code>min_samples</code></li>
+<li><code>tuning</code>: hyperparameter tuning details when <code>auto_tune=True</code> or DBSCAN chooses <code>eps</code></li>
 <li><code>records_clustered</code>: number of records included after filtering</li>
 <li><code>clusters</code>: cluster summaries, counts, centroids, representative IDs, and representative records</li>
 </ul>
 <p>If <code>num_clusters</code> is omitted, the API chooses a small default based on the number of matching records.</p>
+<p>For density-based clustering, use DBSCAN:</p>
+<div class="highlight"><pre><span></span><code><span class="n">clusters</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="n">recent_failure_filter</span><span class="p">,</span>
+    <span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;dbscan&quot;</span><span class="p">,</span>
+    <span class="n">dbscan_min_samples</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">dbscan_eps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># let EigenLake tune eps from vector distances</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>For k-means, <code>auto_tune=True</code> evaluates cluster counts in <code>[min_clusters, max_clusters]</code> and picks the best silhouette score. For DBSCAN, omitting <code>dbscan_eps</code> evaluates candidate radius values from nearest-neighbor distance quantiles.</p>
 <h2 id="agent-mode">Agent Mode</h2>
 <p>Use <code>idx.agent.query(...)</code> when the caller gives a natural language request and you want EigenLake to choose the action.</p>
 <div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;show me recent battery failures&quot;</span><span class="p">)</span>
@@ -901,6 +914,13 @@
 
 <span class="k">for</span> <span class="n">cluster</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;clusters&quot;</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">],</span> <span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p>Agent mode can also request a clustering algorithm and tuning:</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+    <span class="s2">&quot;show me recent battery failures&quot;</span><span class="p">,</span>
+    <span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;dbscan&quot;</span><span class="p">,</span>
+    <span class="n">dbscan_min_samples</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="p">)</span>
 </code></pre></div>
 <p>For this schema, the agent infers a filter similar to:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
