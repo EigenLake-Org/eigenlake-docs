@@ -958,8 +958,43 @@
 <p>There is no queued job ID yet for clustering. If <code>backend</code> is <code>lambda</code>, the API invoked Lambda and waited for the response.</p>
 <p>Future compute backends may include GPUs, Spark, and automatic compute selection based on request requirements.</p>
 <h2 id="full-demo">Full Demo</h2>
-<p>See the clustering demo notebook in the examples repository:</p>
-<div class="highlight"><pre><span></span><code>demos/clustering_agent/query_failures_clustering_demo.ipynb
+<p>See the support-ticket clustering notebook in the examples repository:</p>
+<div class="highlight"><pre><span></span><code>https://github.com/EigenLake-Org/eigenlake-clustering-demos/blob/main/notebooks/query_failures_clustering_demo.ipynb
+</code></pre></div>
+<p>The notebook indexes the Kaggle customer-support ticket dataset with Gemini embeddings, then runs both low-level clustering and agent clustering. The core clustering cells look like this after records are inserted:</p>
+<div class="highlight"><pre><span></span><code><span class="n">critical_technical_filter</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;category&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;Technical issue&quot;</span><span class="p">},</span>
+    <span class="s2">&quot;priority&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;Critical&quot;</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="n">kmeans_clusters</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="n">critical_technical_filter</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+    <span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;kmeans&quot;</span><span class="p">,</span>
+    <span class="n">auto_tune</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_clusters</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">max_clusters</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">representatives_per_cluster</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">kmeans_clusters</span><span class="p">[</span><span class="s2">&quot;backend&quot;</span><span class="p">])</span>      <span class="c1"># lambda</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kmeans_clusters</span><span class="p">[</span><span class="s2">&quot;parameters&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kmeans_clusters</span><span class="p">[</span><span class="s2">&quot;tuning&quot;</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">cluster</span> <span class="ow">in</span> <span class="n">kmeans_clusters</span><span class="p">[</span><span class="s2">&quot;clusters&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;cluster_id&quot;</span><span class="p">],</span> <span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">],</span> <span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p>Agent mode can run the same analysis from a natural-language request:</p>
+<div class="highlight"><pre><span></span><code><span class="n">agent_result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+    <span class="s2">&quot;cluster critical technical issue tickets&quot;</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;cluster&quot;</span><span class="p">,</span>
+    <span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;dbscan&quot;</span><span class="p">,</span>
+    <span class="n">dbscan_min_samples</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">agent_result</span><span class="p">[</span><span class="s2">&quot;backend&quot;</span><span class="p">])</span>       <span class="c1"># lambda</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">agent_result</span><span class="p">[</span><span class="s2">&quot;noise_count&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">cluster</span> <span class="ow">in</span> <span class="n">agent_result</span><span class="p">[</span><span class="s2">&quot;clusters&quot;</span><span class="p">]])</span>
 </code></pre></div>
 
 
