@@ -484,10 +484,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#required-vs-filterable" class="md-nav__link">
+  <a href="#required-vs-filterable-vs-indexed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Required vs Filterable
+        Required vs Filterable vs Indexed
       
     </span>
   </a>
@@ -521,6 +521,17 @@
     <span class="md-ellipsis">
       
         Use with create_or_get
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indexing-a-timestamp-field-for-temporal-shift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexing a timestamp field for temporal shift
       
     </span>
   </a>
@@ -579,6 +590,90 @@
     
   
     Clustering and Agent Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Anomaly Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topic-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Topic Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temporal-shift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Temporal Shift
   
 
     
@@ -791,10 +886,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#required-vs-filterable" class="md-nav__link">
+  <a href="#required-vs-filterable-vs-indexed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Required vs Filterable
+        Required vs Filterable vs Indexed
       
     </span>
   </a>
@@ -828,6 +923,17 @@
     <span class="md-ellipsis">
       
         Use with create_or_get
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indexing-a-timestamp-field-for-temporal-shift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexing a timestamp field for temporal shift
       
     </span>
   </a>
@@ -882,11 +988,18 @@
 <li><code>s.datetime(...)</code></li>
 <li><code>s.date(...)</code></li>
 </ul>
-<h2 id="required-vs-filterable">Required vs Filterable</h2>
+<h2 id="required-vs-filterable-vs-indexed">Required vs Filterable vs Indexed</h2>
 <ul>
 <li><code>required=True</code>: field appears in schema <code>required</code> list.</li>
 <li><code>filterable=True</code>: field can be used in server-side filters.</li>
 <li><code>filterable=False</code>: included in metadata but excluded from filter indexes.</li>
+<li><code>indexed=True</code>: field is added to <code>index_options.sqlMetadataConfiguration.indexedKeys</code>
+  and gets a dedicated SQL metadata index. Use this for fields the
+  workload needs to scan or range-query efficiently, such as the
+  <code>timestamp_field</code> for <a href="../temporal-shift/">Vector Temporal Shift</a>.
+  Only scalar types are allowed (<code>string</code>, <code>integer</code>, <code>number</code>,
+  <code>boolean</code>); the builder raises a <code>ValueError</code> if a non-scalar field is
+  marked indexed.</li>
 </ul>
 <h2 id="common-string-options">Common String Options</h2>
 <div class="highlight"><pre><span></span><code><span class="n">s</span><span class="o">.</span><span class="n">string</span><span class="p">(</span>
@@ -916,6 +1029,21 @@
     <span class="n">index_options</span><span class="o">=</span><span class="n">index_options</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
+<h2 id="indexing-a-timestamp-field-for-temporal-shift">Indexing a timestamp field for temporal shift</h2>
+<p><a href="../temporal-shift/">Vector Temporal Shift</a> needs a datetime field that
+is both filterable and indexed, with <code>format="date-time"</code> in the schema.
+Use <code>s.datetime(indexed=True)</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">schema</span><span class="p">,</span> <span class="n">index_options</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">SchemaBuilder</span><span class="p">(</span><span class="n">additional_properties</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;document_id&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">string</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">filterable</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;event_timestamp&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="n">filterable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">indexed</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;region&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">string</span><span class="p">(</span><span class="n">filterable</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The <code>indexed=True</code> flag adds the field to
+<code>index_options["sqlMetadataConfiguration"]["indexedKeys"]</code>, which the
+API uses to scope the baseline and current window queries.</p>
 
 
 

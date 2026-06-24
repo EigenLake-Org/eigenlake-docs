@@ -1,0 +1,1180 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Official Python client for EigenLake Cloud">
+      
+      
+      
+        <link rel="canonical" href="https://docs.eigenlake.dev/guides/topic-modeling/">
+      
+      
+        <link rel="prev" href="../anomaly-detection/">
+      
+      
+        <link rel="next" href="../temporal-shift/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Vector Topic Modeling - EigenLake Python Client</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vector-topic-modeling" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EigenLake Python Client" class="md-header__button md-logo" aria-label="EigenLake Python Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EigenLake Python Client
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vector Topic Modeling
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../schema-builder/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/client/" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EigenLake Python Client" class="md-nav__button md-logo" aria-label="EigenLake Python Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    EigenLake Python Client
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema Builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../common-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clustering-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering and Agent Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Anomaly Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Topic Modeling
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Topic Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-topic-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run topic modeling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-terms-and-text-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic terms and text coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metadata-facets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata facets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-llm-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional LLM labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workload-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workload limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lambda-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lambda compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temporal-shift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Temporal Shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors-and-retries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and Retries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-topic-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run topic modeling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-terms-and-text-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic terms and text coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metadata-facets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata facets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-llm-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional LLM labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workload-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workload limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lambda-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lambda compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vector-topic-modeling">Vector Topic Modeling</h1>
+<p>EigenLake discovers topics from existing document embeddings and grounds
+each topic in the original text stored in record properties. Topic
+discovery uses deterministic spherical k-means with cosine similarity.
+After grouping, EigenLake calculates class-based TF-IDF (c-TF-IDF) over
+the selected <code>text_fields</code> to identify words and phrases that distinguish
+each topic from the others.</p>
+<p>The workload runs synchronously against a snapshot of up to 10,000
+embeddings. Optional LLM labeling is applied in the API after the
+deterministic comparison and never runs inside the Lambda.</p>
+<h2 id="run-topic-modeling">Run topic modeling</h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">topics</span><span class="p">(</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;open&quot;</span><span class="p">}},</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span>
+    <span class="n">min_topics</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">max_topics</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+    <span class="n">metadata_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;priority&quot;</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">],</span>
+    <span class="n">top_terms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">representatives_per_topic</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">label_mode</span><span class="o">=</span><span class="s2">&quot;keywords&quot;</span><span class="p">,</span>
+    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mf">180.0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">topic</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;topics&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">topic</span><span class="p">[</span><span class="s2">&quot;topic_id&quot;</span><span class="p">],</span> <span class="n">topic</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">],</span> <span class="n">topic</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">([</span><span class="n">term</span><span class="p">[</span><span class="s2">&quot;term&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">topic</span><span class="p">[</span><span class="s2">&quot;terms&quot;</span><span class="p">]])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">topic</span><span class="p">[</span><span class="s2">&quot;text_coverage&quot;</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">assignment</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;assignments&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">assignment</span><span class="p">[</span><span class="s2">&quot;uuid&quot;</span><span class="p">],</span> <span class="n">assignment</span><span class="p">[</span><span class="s2">&quot;topic_id&quot;</span><span class="p">],</span> <span class="n">assignment</span><span class="p">[</span><span class="s2">&quot;similarity&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p>When <code>num_topics</code> is omitted, EigenLake evaluates the requested range
+<code>[min_topics, max_topics]</code> on a deterministic sample and selects the
+count with the best sampled cosine silhouette score. The chosen count is
+reported in <code>result["parameters"]["num_topics"]</code> and the tuning trail
+in <code>result["tuning"]</code>.</p>
+<h2 id="read-the-response">Read the response</h2>
+<p>Top-level fields:</p>
+<ul>
+<li><code>algorithm</code>: always <code>spherical_kmeans</code>.</li>
+<li><code>distance_metric</code>: <code>cosine</code>.</li>
+<li><code>representation</code>: <code>c_tf_idf</code> — the class-based TF-IDF used to derive
+  topic terms.</li>
+<li><code>parameters</code>: the resolved request (requested and used <code>num_topics</code>,
+  <code>min_topics</code>, <code>max_topics</code>, <code>top_terms</code>, <code>representatives_per_topic</code>,
+  <code>max_iterations</code>, <code>iterations</code>, <code>block_size</code>).</li>
+<li><code>tuning</code>: the silhouette search trail when <code>num_topics</code> is omitted;
+  <code>{"enabled": False}</code> when <code>num_topics</code> is provided.</li>
+<li><code>topics</code>: array of topic summaries (see below).</li>
+<li><code>assignments</code>: array of <code>{uuid, topic_id, similarity}</code> for every
+  modeled record. Similarity is cosine and is not a probability.</li>
+<li><code>text_fields</code>, <code>metadata_fields</code>: echo of the request.</li>
+<li><code>text_records</code>: count of modeled records with usable text.</li>
+<li><code>text_coverage</code>: <code>text_records / records_modeled</code> (0.0–1.0).</li>
+<li><code>records_considered</code>, <code>records_modeled</code>, <code>records_skipped</code>: snapshot
+  accounting.</li>
+<li><code>skipped_reasons</code>: invalid, missing, non-finite, zero-norm, or
+  inconsistent vectors.</li>
+<li><code>warnings</code>: human-readable notes (e.g. topics with no usable text).</li>
+<li><code>labeling</code>: the LLM labeling object (see below).</li>
+<li><code>backend</code>: <code>local</code> or <code>lambda</code> (added by the API).</li>
+</ul>
+<p>Each topic has:</p>
+<ul>
+<li><code>topic_id</code>: 0-based index in <code>topics</code>.</li>
+<li><code>count</code>: number of records assigned to the topic.</li>
+<li><code>prevalence</code>: <code>count / records_modeled</code>.</li>
+<li><code>centroid</code>: the normalized topic centroid.</li>
+<li><code>label</code>: the active label — <code>keyword_label</code> by default, or the LLM
+  rewrite when <code>label_mode="llm"</code> and Codex returned one.</li>
+<li><code>keyword_label</code>: the deterministic c-TF-IDF label, kept for
+  auditability.</li>
+<li><code>terms</code>: array of <code>{term, weight}</code> for the top <code>top_terms</code> c-TF-IDF
+  terms.</li>
+<li><code>representatives</code>: array of <code>{uuid, similarity, properties}</code> for the
+  top <code>representatives_per_topic</code> records closest to the centroid.</li>
+<li><code>representative_ids</code>: just the UUIDs from <code>representatives</code>.</li>
+<li><code>text_records</code>: number of topic members with usable text.</li>
+<li><code>text_coverage</code>: <code>text_records / count</code> (0.0–1.0).</li>
+</ul>
+<h2 id="topic-terms-and-text-coverage">Topic terms and text coverage</h2>
+<p>After grouping embeddings, EigenLake calculates c-TF-IDF over the
+selected <code>text_fields</code>. The weight reflects how distinct a term is for
+the topic versus the other discovered topics.</p>
+<p>Records without text still participate in semantic grouping. The
+response reports <code>text_coverage</code> globally (<code>text_records /
+records_modeled</code>) and per topic. A topic with no usable text gets a
+stable <code>Topic &lt;id&gt;</code> fallback label and empty <code>terms</code>.</p>
+<p>If <code>text_fields</code> is empty, the API infers descriptive string fields from
+the index schema. Specify the fields explicitly when stable labeling is
+important.</p>
+<h2 id="metadata-facets">Metadata facets</h2>
+<p><code>metadata_fields</code> adds per-topic categorical value counts:</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">topics</span><span class="p">(</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;message&quot;</span><span class="p">],</span>
+    <span class="n">metadata_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;priority&quot;</span><span class="p">,</span> <span class="s2">&quot;region&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Each field produces a <code>values</code> array (top 10 most-frequent values with
+their <code>count</code>), plus <code>missing_count</code> and <code>other_count</code> for the values
+beyond the top 10. Metadata is explanatory only; it does not affect
+semantic topic assignments. Use <code>filter</code> when metadata should restrict
+the analyzed snapshot.</p>
+<h2 id="optional-llm-labels">Optional LLM labels</h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">topics</span><span class="p">(</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+    <span class="n">label_mode</span><span class="o">=</span><span class="s2">&quot;llm&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>LLM labeling is a presentation layer. Topic membership, centroids,
+assignments, and c-TF-IDF terms are calculated first and never changed
+by the LLM. The <code>labeling</code> object reports what happened:</p>
+<ul>
+<li><code>labeling.requested</code>: the requested <code>label_mode</code> (<code>"keywords"</code> or
+  <code>"llm"</code>).</li>
+<li><code>labeling.effective</code>: what actually ran — <code>"keywords"</code>, <code>"llm"</code>, or
+  <code>"mixed"</code> when some topics were rewritten and others were not.</li>
+<li><code>labeling.labels_generated</code>: count of topics that received an LLM
+  label.</li>
+<li><code>labeling.fallback_reason</code>: one of <code>None</code>, <code>codex_not_configured</code>,
+  <code>no_topic_text_evidence</code>, <code>llm_labeling_failed</code>, or
+  <code>incomplete_llm_response</code>.</li>
+</ul>
+<p>The API sends only top terms and up to three truncated representative
+texts per topic to the configured Codex app-server. If labeling is
+unavailable or incomplete, <code>label</code> falls back to <code>keyword_label</code> for the
+affected topics.</p>
+<p>The default <code>label_mode="keywords"</code> is deterministic and never calls an
+external model.</p>
+<h2 id="workload-limits">Workload limits</h2>
+<ul>
+<li>Maximum snapshot: 10,000 embeddings.</li>
+<li>Minimum: three valid, finite, non-zero embeddings.</li>
+<li>Distance: cosine only.</li>
+<li>One topic assignment per embedding.</li>
+<li>Default timeout: 180 seconds.</li>
+</ul>
+<p>Long documents that need multiple topic assignments should be chunked
+before indexing.</p>
+<h2 id="lambda-compute">Lambda compute</h2>
+<p>The <code>/search/topics</code> endpoint can be isolated in a dedicated Lambda
+when production traffic is heavy:</p>
+<div class="highlight"><pre><span></span><code>EIGENLAKE_TOPICS_BACKEND=lambda
+EIGENLAKE_TOPICS_LAMBDA_NAME=eigenlake-topics
+</code></pre></div>
+<p>The SDK call does not need to know where compute runs:</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">topics</span><span class="p">(</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+    <span class="n">metadata_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;priority&quot;</span><span class="p">],</span>
+    <span class="n">label_mode</span><span class="o">=</span><span class="s2">&quot;keywords&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Deploy it from the API repository:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>lambda/eigenlake_topics/scripts/deploy_lambda.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--function-name<span class="w"> </span>eigenlake-topics<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role-arn<span class="w"> </span>arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-execution-role&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--region<span class="w"> </span>us-east-1
+</code></pre></div>
+<p>The deployment uses Python 3.12, x86-64, 4,096 MB memory, and a
+120-second timeout. The Lambda always returns deterministic keyword
+labels. <code>label_mode="llm"</code> is applied in the API after the Lambda
+returns and requires the Codex app-server configuration.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

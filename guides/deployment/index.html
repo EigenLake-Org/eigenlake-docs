@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://docs.eigenlake.dev/guides/deployment/">
       
       
-        <link rel="prev" href="../clustering-agent/">
+        <link rel="prev" href="../temporal-shift/">
       
       
         <link rel="next" href="../errors-and-retries/">
@@ -483,6 +483,90 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Anomaly Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topic-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Topic Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temporal-shift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Temporal Shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -550,6 +634,39 @@
     <span class="md-ellipsis">
       
         Clustering Compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anomaly-detection-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anomaly Detection Compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-modeling-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic Modeling Compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temporal-shift-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporal Shift Compute
       
     </span>
   </a>
@@ -758,6 +875,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#anomaly-detection-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anomaly Detection Compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-modeling-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic Modeling Compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temporal-shift-compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporal Shift Compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lambda-isolation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -823,6 +973,84 @@ EIGENLAKE_CLUSTERING_LAMBDA_NAME=eigenlake-clustering
 <span class="p">)</span>
 </code></pre></div>
 <p>The response includes <code>backend</code> so callers can see that the work ran on Lambda.</p>
+<h2 id="anomaly-detection-compute">Anomaly Detection Compute</h2>
+<p>The <code>/search/anomalies</code> endpoint uses exact cosine LOF over up to 10,000
+embeddings. Production deployments can isolate this workload in a separate
+Lambda:</p>
+<div class="highlight"><pre><span></span><code>EIGENLAKE_ANOMALIES_BACKEND=lambda
+EIGENLAKE_ANOMALIES_LAMBDA_NAME=eigenlake-anomalies
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">anomalies</span><span class="p">(</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span>
+    <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Deploy it from the API repository:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>lambda/eigenlake_anomalies/scripts/deploy_lambda.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--function-name<span class="w"> </span>eigenlake-anomalies<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role-arn<span class="w"> </span>arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-execution-role&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--region<span class="w"> </span>us-east-1
+</code></pre></div>
+<p>The deployment defaults to 4,096 MB memory and a 120-second timeout. The API
+invokes it synchronously and the response reports <code>backend="lambda"</code>.</p>
+<h2 id="topic-modeling-compute">Topic Modeling Compute</h2>
+<p>The <code>/search/topics</code> endpoint uses spherical k-means and c-TF-IDF over up to
+10,000 embeddings. Configure the production Lambda backend with:</p>
+<div class="highlight"><pre><span></span><code>EIGENLAKE_TOPICS_BACKEND=lambda
+EIGENLAKE_TOPICS_LAMBDA_NAME=eigenlake-topics
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">topics</span><span class="p">(</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+    <span class="n">metadata_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;priority&quot;</span><span class="p">],</span>
+    <span class="n">label_mode</span><span class="o">=</span><span class="s2">&quot;keywords&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Deploy it from the API repository:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>lambda/eigenlake_topics/scripts/deploy_lambda.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--function-name<span class="w"> </span>eigenlake-topics<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role-arn<span class="w"> </span>arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-execution-role&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--region<span class="w"> </span>us-east-1
+</code></pre></div>
+<p>The Lambda uses Python 3.12, x86-64, 4,096 MB memory, and a 120-second timeout.
+LLM labels run afterward in the API and require the Codex app-server
+configuration; Lambda always returns deterministic keyword labels.</p>
+<h2 id="temporal-shift-compute">Temporal Shift Compute</h2>
+<p>The <code>/search/temporal-shift</code> endpoint compares two filtered timestamp
+windows of up to 10,000 embeddings each. It runs deterministic topic
+discovery per window, matches topic centroids by cosine similarity, and
+classifies new, growing, shrinking, disappearing, split, merge, and drift
+shifts. Production deployments can isolate this workload in a separate
+Lambda:</p>
+<div class="highlight"><pre><span></span><code>EIGENLAKE_TEMPORAL_SHIFT_BACKEND=lambda
+EIGENLAKE_TEMPORAL_SHIFT_LAMBDA_NAME=eigenlake-temporal-shift
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">temporal_shift</span><span class="p">(</span>
+    <span class="n">baseline</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;start&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-01T00:00:00Z&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;end&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-08T00:00:00Z&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">current</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;start&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-08T00:00:00Z&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;end&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-15T00:00:00Z&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timestamp_field</span><span class="o">=</span><span class="s2">&quot;event_timestamp&quot;</span><span class="p">,</span>
+    <span class="n">group_by</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">],</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Deploy it from the API repository:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>lambda/eigenlake_temporal_shift/scripts/deploy_lambda.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--function-name<span class="w"> </span>eigenlake-temporal-shift<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role-arn<span class="w"> </span>arn:aws:iam::&lt;account-id&gt;:role/&lt;lambda-execution-role&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--region<span class="w"> </span>us-east-1
+</code></pre></div>
+<p>The deployment defaults to Python 3.12 x86-64, 4,096 MB memory, and a
+180-second timeout. The API invokes it synchronously and the response
+reports <code>backend="lambda"</code>. The Lambda always returns deterministic labels
+and explanations; <code>summary_mode="llm"</code> is applied in the API after the
+Lambda returns and requires the Codex app-server configuration.</p>
 <p>Future compute backends may include GPUs, Spark, and automatic compute selection. In that model EigenLake will choose the compute target based on request size, latency needs, and resource requirements.</p>
 <h2 id="lambda-isolation">Lambda Isolation</h2>
 <p>The clustering Lambda runs the same k-means, DBSCAN, and hyperparameter tuning implementation as the API, but outside the FastAPI process. The API invokes Lambda synchronously; AWS starts or reuses an execution environment automatically and freezes or retires it after the invoke.</p>
@@ -843,6 +1071,25 @@ EIGENLAKE_AWS_REGION=us-east-1
 <span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lambda:InvokeFunction&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:lambda:&lt;region&gt;:&lt;account-id&gt;:function:eigenlake-clustering&quot;</span>
 <span class="p">}</span>
+</code></pre></div>
+<p>Apply the same pattern for the other workload Lambdas:</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lambda:InvokeFunction&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:lambda:&lt;region&gt;:&lt;account-id&gt;:function:eigenlake-anomalies&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lambda:InvokeFunction&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:lambda:&lt;region&gt;:&lt;account-id&gt;:function:eigenlake-topics&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lambda:InvokeFunction&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:lambda:&lt;region&gt;:&lt;account-id&gt;:function:eigenlake-temporal-shift&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
 </code></pre></div>
 <h2 id="ec2-deployment">EC2 Deployment</h2>
 <p>The API repository includes a GitHub Actions deployment workflow that can deploy to an EC2 instance over SSH. A typical instance needs:</p>
