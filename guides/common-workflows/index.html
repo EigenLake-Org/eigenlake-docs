@@ -556,6 +556,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rank-local-semantic-outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rank Local Semantic Outliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discover-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover Topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detect-temporal-shifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detect Temporal Shifts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agent-query" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -634,6 +667,90 @@
     
   
     Clustering and Agent Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Anomaly Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topic-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Topic Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temporal-shift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Temporal Shift
   
 
     
@@ -890,6 +1007,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rank-local-semantic-outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rank Local Semantic Outliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discover-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover Topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detect-temporal-shifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detect Temporal Shifts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agent-query" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -969,17 +1119,18 @@
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="insert-one-record">Insert One Record</h2>
-<div class="highlight"><pre><span></span><code><span class="n">record_id</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
-    <span class="nb">id</span><span class="o">=</span><span class="s2">&quot;doc-1&quot;</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># id is optional - a UUID is auto-generated</span>
+<span class="n">record_id</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
     <span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-1&quot;</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;hello&quot;</span><span class="p">},</span>
     <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;UUID:&quot;</span><span class="p">,</span> <span class="n">record_id</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="insert-many-records">Insert Many Records</h2>
 <div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">add_many</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-2&quot;</span><span class="p">,</span> <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-2&quot;</span><span class="p">},</span> <span class="s2">&quot;vector&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">},</span>
-        <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-3&quot;</span><span class="p">,</span> <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-3&quot;</span><span class="p">},</span> <span class="s2">&quot;vector&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-2&quot;</span><span class="p">},</span> <span class="s2">&quot;vector&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-3&quot;</span><span class="p">},</span> <span class="s2">&quot;vector&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">},</span>
     <span class="p">],</span>
     <span class="n">on_error</span><span class="o">=</span><span class="s2">&quot;continue&quot;</span><span class="p">,</span>
 <span class="p">)</span>
@@ -990,8 +1141,8 @@
 </code></pre></div>
 <h2 id="high-throughput-batch-helper">High-Throughput Batch Helper</h2>
 <div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="n">idx</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">with_size</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">&quot;continue&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">batch</span><span class="p">:</span>
-    <span class="n">batch</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;doc-10&quot;</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-10&quot;</span><span class="p">},</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">)</span>
-    <span class="n">batch</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;doc-11&quot;</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-11&quot;</span><span class="p">},</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">)</span>
+    <span class="n">batch</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-10&quot;</span><span class="p">},</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">)</span>
+    <span class="n">batch</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-11&quot;</span><span class="p">},</span> <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;error_count:&quot;</span><span class="p">,</span> <span class="n">batch</span><span class="o">.</span><span class="n">number_errors</span><span class="p">)</span>
 </code></pre></div>
@@ -1015,6 +1166,67 @@
 <span class="k">for</span> <span class="n">cluster</span> <span class="ow">in</span> <span class="n">clusters</span><span class="p">[</span><span class="s2">&quot;clusters&quot;</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">],</span> <span class="n">cluster</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">])</span>
 </code></pre></div>
+<h2 id="rank-local-semantic-outliers">Rank Local Semantic Outliers</h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">anomalies</span><span class="p">(</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;open&quot;</span><span class="p">}},</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span>
+    <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">anomaly</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;anomalies&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">anomaly</span><span class="p">[</span><span class="s2">&quot;uuid&quot;</span><span class="p">],</span> <span class="n">anomaly</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">],</span> <span class="n">anomaly</span><span class="p">[</span><span class="s2">&quot;percentile&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p>Use the ranking to prioritize review. Percentile is relative to this filtered
+snapshot and is not a probability.</p>
+<h2 id="discover-topics">Discover Topics</h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">topics</span><span class="p">(</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;open&quot;</span><span class="p">}},</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+    <span class="n">metadata_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;priority&quot;</span><span class="p">],</span>
+    <span class="n">min_topics</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">max_topics</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">topic</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;topics&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">topic</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">],</span> <span class="n">topic</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">],</span> <span class="n">topic</span><span class="p">[</span><span class="s2">&quot;text_coverage&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p>Topic membership comes from embeddings. Text produces c-TF-IDF terms, while
+metadata fields add explanatory counts without changing assignments.</p>
+<h2 id="detect-temporal-shifts">Detect Temporal Shifts</h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">temporal_shift</span><span class="p">(</span>
+    <span class="n">baseline</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;start&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-01T00:00:00Z&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;end&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-08T00:00:00Z&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">current</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;start&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-08T00:00:00Z&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;end&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-12-15T00:00:00Z&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timestamp_field</span><span class="o">=</span><span class="s2">&quot;event_timestamp&quot;</span><span class="p">,</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$eq&quot;</span><span class="p">:</span> <span class="s2">&quot;open&quot;</span><span class="p">}},</span>
+    <span class="n">group_by</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">],</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">,</span> <span class="s2">&quot;description&quot;</span><span class="p">],</span>
+    <span class="n">metadata_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;priority&quot;</span><span class="p">],</span>
+    <span class="n">top_n</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">shift</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;shifts&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="n">shift</span><span class="p">[</span><span class="s2">&quot;shift_id&quot;</span><span class="p">],</span>
+        <span class="n">shift</span><span class="p">[</span><span class="s2">&quot;kind&quot;</span><span class="p">],</span>
+        <span class="n">shift</span><span class="p">[</span><span class="s2">&quot;direction&quot;</span><span class="p">],</span>
+        <span class="n">shift</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">],</span>
+        <span class="n">shift</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">],</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The workload compares two tz-aware timestamp windows, runs deterministic
+topic discovery on each, and matches topic centroids by cosine similarity.
+Shifts are classified as <code>new</code>, <code>disappearing</code>, <code>growing</code>, <code>shrinking</code>,
+<code>split</code>, <code>merge</code>, or <code>drift</code>. <code>timestamp_field</code> must exist in the index
+schema with <code>format="date-time"</code> and <code>indexed=True</code>.</p>
 <h2 id="agent-query">Agent Query</h2>
 <div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
     <span class="s2">&quot;show me queries recent failures&quot;</span><span class="p">,</span>
@@ -1032,19 +1244,21 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="update-and-replace">Update and Replace</h2>
-<div class="highlight"><pre><span></span><code><span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-    <span class="nb">id</span><span class="o">=</span><span class="s2">&quot;doc-1&quot;</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Use the UUID returned by add() or from search results</span>
+<span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="nb">id</span><span class="o">=</span><span class="n">record_id</span><span class="p">,</span>
     <span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;updated&quot;</span><span class="p">},</span>
 <span class="p">)</span>
 
 <span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-    <span class="nb">id</span><span class="o">=</span><span class="s2">&quot;doc-1&quot;</span><span class="p">,</span>
+    <span class="nb">id</span><span class="o">=</span><span class="n">record_id</span><span class="p">,</span>
     <span class="n">properties</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="s2">&quot;doc-1&quot;</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;replaced&quot;</span><span class="p">},</span>
     <span class="n">vector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.4</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="delete">Delete</h2>
-<div class="highlight"><pre><span></span><code><span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;doc-1&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Use the UUID returned by add() or from search results</span>
+<span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">record_id</span><span class="p">)</span>
 
 <span class="n">job</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">remove_many</span><span class="p">(</span>
     <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;document_id&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;$in&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;doc-2&quot;</span><span class="p">,</span> <span class="s2">&quot;doc-3&quot;</span><span class="p">]}},</span>
